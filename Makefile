@@ -1,9 +1,10 @@
 CC = cc
-MAKEFLAGS = --no-print-directory 
+MAKEFLAGS = --no-print-directory
 CFLAGS = -Wall -Werror -Wextra -pthread -I include
 
 NAME = codexion
-SRC = src/*.c
+SRC = src/main.c \
+	  src/parse.c
 
 OBJ = $(SRC:.c=.o)
 
@@ -22,7 +23,7 @@ fclean: clean
 	@rm -f $(NAME)
 
 re:
-	@make fclean 
+	@make fclean
 	@make all
 
 .PHONY: all clean fclean re
