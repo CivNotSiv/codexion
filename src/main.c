@@ -1,7 +1,7 @@
 #include <main.h>
 #include <parse.h>
 
-int	print_argcerr(void)
+static int	print_argcerr(void)
 {
 	const char	*err = "INVALID ARGS, EXPECTED INPUT:\n"
 		"./codexion number_of_coders time_to_burnout "
@@ -12,7 +12,7 @@ int	print_argcerr(void)
 	return (1);
 }
 
-int	print_setterr(void)
+static int	print_setterr(void)
 {
 	const char	*err = "FAILED TO LOAD ARGS:\n"
 		"invalid parameter passed: args shouldn't have negative values, "
@@ -31,4 +31,5 @@ int	main(int argc, char **argv)
 	set = load_argv(argv);
 	if (!set)
 		return (print_setterr());
+	threading_start(set);
 }
