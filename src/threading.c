@@ -5,7 +5,7 @@ static int	start_monitor(void)
 	
 }
 
-void	threadding_start(t_settings set)
+void	start_threading(t_settings set)
 {
 	pthread_t monitor;
 }

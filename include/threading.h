@@ -2,6 +2,6 @@
 # define THREADING_H
 # include <main.h>
 # include <pthread.h>
-void	threadding_start(t_settings set);
+void	start_threading(t_settings set);
 
 #endif

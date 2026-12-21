@@ -31,5 +31,5 @@ int	main(int argc, char **argv)
 	set = load_argv(argv);
 	if (!set)
 		return (print_setterr());
-	threading_start(set);
+	start_threading(set);
 }
