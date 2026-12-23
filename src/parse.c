@@ -32,6 +32,7 @@ static int	validate_input(char **argv)
 
 t_settings	*load_argv(char **argv)
 {
+	int			i;
 	t_settings	*set;
 
 	if (!validate_input(argv))
@@ -39,13 +40,9 @@ t_settings	*load_argv(char **argv)
 	set = malloc(sizeof(t_settings));
 	if (!set)
 		return (NULL);
-	set->number_of_coders = parse_char(argv[1]);
-	set->tt_burnout = parse_char(argv[2]);
-	set->tt_compile = parse_char(argv[3]);
-	set->tt_debug = parse_char(argv[4]);
-	set->tt_refactor = parse_char(argv[5]);
-	set->no_compiles = parse_char(argv[6]);
-	set->dongle_cd = parse_char(argv[7]);
+	i = -1;
+	while (++i < 7)
+		*((&set->number_of_coders) + i) = parse_char(argv[i + 1]);
 	set->scheduler = strcmp(argv[8], "edf");
 	return (set);
 }
