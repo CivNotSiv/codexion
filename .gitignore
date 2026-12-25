@@ -1,5 +1,7 @@
+*
 !*.c
-!*/*.c
-!*/*.h
+!*.h
 !Makefile
-!*.md
+!README.md
+!*/
+!*.sh
